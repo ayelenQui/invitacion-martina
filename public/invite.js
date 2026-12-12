@@ -1,9 +1,13 @@
+import { addScratchCover } from './scratch.js';
+
 const cover = document.querySelector('#cover');
 const envelope = document.querySelector('#envelope');
 const openButton = document.querySelector('#open');
 const invitation = document.querySelector('#invite');
 const title = document.querySelector('#invite-title');
 const effects = document.querySelector('#effects');
+const openingWhite = document.querySelector('#opening-white');
+const inviteAudio = document.querySelector('#invite-audio');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const cat = document.querySelector('.gatita');
 const catDrawing = cat.querySelector('.gatita-dibujo');
@@ -46,7 +50,6 @@ catToggle.addEventListener('click', () => {
 document.addEventListener('visibilitychange', () => scheduleCat());
 reducedMotion.addEventListener('change', () => scheduleCat());
 
-const dress = document.querySelector('.dress-code');
 if ('IntersectionObserver' in window) {
   const entranceObserver = new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -55,8 +58,7 @@ if ('IntersectionObserver' in window) {
       entranceObserver.unobserve(entry.target);
     }
   }, { threshold: .18 });
-  dress.classList.add('look-motion');
-  invitation.querySelectorAll('[data-look-in], .photo').forEach(piece => entranceObserver.observe(piece));
+  invitation.querySelectorAll('.photo').forEach(piece => entranceObserver.observe(piece));
 }
 
 function fallbackFlight(origin) {
@@ -82,13 +84,15 @@ function reveal() {
   invitation.classList.add('entering');
   document.documentElement.scrollTop = 0;
   title.focus({ preventScroll: true });
-  scheduleCat();
+  scheduleCat(18000);
   opening = false;
 }
 
 function openInvitation() {
   if (opening || cover.hidden) return;
   opening = true;
+  // Start playback inside the tap handler so mobile browsers can allow sound.
+  inviteAudio.play().catch(() => {});
   envelope.setAttribute('aria-expanded', 'true');
   openButton.setAttribute('aria-expanded', 'true');
   if (reducedMotion.matches) {
@@ -98,7 +102,8 @@ function openInvitation() {
 
   const bounds = envelope.getBoundingClientRect();
   const origin = { x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2 };
-  cover.classList.add('is-opening');
+  cover.classList.add('is-untying');
+  window.setTimeout(() => { cover.classList.add('is-opening'); }, 2900);
   window.setTimeout(async () => {
     let module;
     if (animation) module = await Promise.race([animation, new Promise(resolve => setTimeout(resolve, 180))]);
@@ -109,14 +114,19 @@ function openInvitation() {
     } catch {
       fallbackFlight(origin);
     }
-  }, 320);
-  window.setTimeout(reveal, 970);
+  }, 3250);
+  window.setTimeout(() => { openingWhite.hidden = false; }, 3650);
+  window.setTimeout(reveal, 4160);
+  window.setTimeout(() => { openingWhite.hidden = true; }, 4900);
 }
 
 envelope.addEventListener('click', openInvitation);
 openButton.addEventListener('click', openInvitation);
 document.querySelector('#replay').addEventListener('click', () => {
-  cover.classList.remove('is-opening');
+  inviteAudio.pause();
+  inviteAudio.currentTime = 0;
+  cover.classList.remove('is-untying', 'is-opening');
+  openingWhite.hidden = true;
   invitation.classList.remove('entering');
   invitation.hidden = true;
   stopCat();
@@ -141,9 +151,17 @@ for (const frame of frames) {
   image.addEventListener('load', () => {
     image.hidden = false;
     button.hidden = true;
+    addScratchCover(image);
     photoNote.hidden = frames.every(item => item.button.hidden);
   }, { once: true });
-  image.addEventListener('error', () => image.removeAttribute('src'), { once: true });
+  image.addEventListener('error', () => {
+    const fallback = image.dataset.fallback;
+    if (fallback && image.getAttribute('src') !== fallback) {
+      image.src = fallback;
+    } else {
+      image.removeAttribute('src');
+    }
+  });
   image.src = image.dataset.src;
 
   button.addEventListener('click', () => {
@@ -181,52 +199,51 @@ photoInput.addEventListener('change', async () => {
   preview.alt = frame.image.alt;
   frame.image.parentElement.prepend(preview);
   frame.image.parentElement.classList.add('has-preview');
+  addScratchCover(preview);
   photoNote.textContent = 'Foto agregada a la vista previa. Para publicarla, guardala en la carpeta fotos.';
 });
 
-const trivia = document.querySelector('#trivia-form');
-const triviaResult = document.querySelector('#trivia-result');
-const correctAnswers = { gata: 'mimichi', artista: 'indio' };
+const rsvpYes = document.querySelector('#rsvp-yes');
+const rsvpStatus = document.querySelector('#rsvp-status');
+const rsvpWhatsApp = document.querySelector('#rsvp-whatsapp');
+const phone = rsvpYes.dataset.whatsapp.replace(/[^0-9]/g, '');
 
-function showSparkles(origin) {
-  for (let index = 0; index < 26; index++) {
-    const sparkle = document.createElement('span');
+function celebrateAction(button) {
+  if (reducedMotion.matches) return;
+  const bounds = button.getBoundingClientRect();
+  const originX = bounds.left + bounds.width / 2;
+  const originY = bounds.top + bounds.height / 2;
+  for (let index = 0; index < 18; index++) {
+    const heart = document.createElement('span');
     const angle = index * 2.4;
-    const distance = 46 + (index % 8) * 12;
-    sparkle.className = 'quiz-sparkle';
-    sparkle.textContent = index % 3 ? '✦' : '✧';
-    sparkle.style.left = `${origin.x}px`;
-    sparkle.style.top = `${origin.y}px`;
-    sparkle.style.setProperty('--spark-x', `${Math.cos(angle) * distance}px`);
-    sparkle.style.setProperty('--spark-y', `${Math.sin(angle) * distance - 27}px`);
-    sparkle.style.setProperty('--spark-delay', `${index % 6 * 27}ms`);
-    sparkle.addEventListener('animationend', () => sparkle.remove(), { once: true });
-    effects.append(sparkle);
+    const reach = 40 + (index % 7) * 13;
+    heart.className = 'action-heart';
+    heart.textContent = index % 3 ? '♥' : '♡';
+    heart.style.left = `${originX}px`;
+    heart.style.top = `${originY}px`;
+    heart.style.setProperty('--spark-x', `${Math.cos(angle) * reach}px`);
+    heart.style.setProperty('--spark-y', `${Math.sin(angle) * reach * .65 - 55}px`);
+    heart.style.setProperty('--spark-delay', `${index % 5 * 32}ms`);
+    heart.addEventListener('animationend', () => heart.remove(), { once: true });
+    effects.append(heart);
   }
 }
 
-trivia.addEventListener('change', () => {
-  triviaResult.textContent = '';
+document.querySelector('#save-date').addEventListener('click', event => {
+  celebrateAction(event.currentTarget);
 });
 
-trivia.addEventListener('submit', event => {
-  event.preventDefault();
-  if (triviaResult.textContent) return;
+if (phone.length >= 8 && phone.length <= 15 && phone[0] !== '0') {
+  const message = encodeURIComponent('¡Hola! Confirmo mi asistencia a los 15 de Martina.');
+  rsvpWhatsApp.href = `https://wa.me/${phone}?text=${message}`;
+}
 
-  const choices = new FormData(trivia);
-  const score = Object.entries(correctAnswers)
-    .filter(([question, answer]) => choices.get(question) === answer).length;
-
-  if (score === 2) {
-    triviaResult.textContent = '¡Dos de dos! Me conocés un montón ✨';
-    if (!reducedMotion.matches) {
-      const bounds = (event.submitter || triviaResult).getBoundingClientRect();
-      showSparkles({ x: bounds.left + bounds.width / 2, y: bounds.top + bounds.height / 2 });
-    }
-    return;
+rsvpYes.addEventListener('click', () => {
+  celebrateAction(rsvpYes);
+  if (rsvpWhatsApp.hasAttribute('href')) {
+    rsvpWhatsApp.hidden = false;
+    rsvpStatus.textContent = '¡Qué alegría! Confirmá tu asistencia por WhatsApp.';
+  } else {
+    rsvpStatus.textContent = '¡Qué alegría! El contacto para confirmar se anunciará pronto.';
   }
-
-  triviaResult.textContent = score === 1
-    ? '¡Acertaste una de dos! ¿Probás de nuevo?'
-    : 'Esta vez fueron cero de dos. ¡Probá de nuevo!';
 });

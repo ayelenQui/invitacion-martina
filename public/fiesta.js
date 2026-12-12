@@ -1,21 +1,30 @@
 // Completá estos datos cuando tengas la hora y el lugar confirmados.
 const fiesta = {
-  hora: '',       // Formato de 24 horas, por ejemplo '13:30'.
-  lugar: '',      // Nombre del salón, quinta o casa.
-  direccion: '',  // Dirección completa, con localidad.
-  mapa: ''        // Enlace HTTPS de Google Maps. Si queda vacío se usa la dirección.
+  hora: '13:00',
+  horaFin: '19:00',
+  lugar: 'Quinta en Zona Oeste',
+  direccion: 'Hilario de Almeira 1584, Rafael Castillo, Buenos Aires, Argentina',
+  mapa: ''  // Enlace directo opcional. Si queda vacío, se genera a partir de la dirección.
 };
 
 const fecha = '2027-01-17';
 const zona = 'America/Argentina/Buenos_Aires';
-const hora = /^([01]\d|2[0-3]):[0-5]\d$/.test(fiesta.hora) ? fiesta.hora : '';
+const formatoHora = /^([01]\d|2[0-3]):[0-5]\d$/;
+const hora = formatoHora.test(fiesta.hora) ? fiesta.hora : '';
+const horaFin = hora && formatoHora.test(fiesta.horaFin) && fiesta.horaFin > hora ? fiesta.horaFin : '';
 const inicio = new Date(`${fecha}T${hora || '00:00'}:00-03:00`);
+const fin = horaFin ? new Date(`${fecha}T${horaFin}:00-03:00`) : null;
 const zonaFecha = new Intl.DateTimeFormat('sv-SE', { timeZone: zona });
 const reloj = document.querySelector('#countdown');
 const tituloReloj = document.querySelector('#countdown-title');
 const unidades = [...reloj.querySelectorAll('span[data-count]')];
 
-if (hora) document.querySelector('#event-time').textContent = `${hora} h`;
+if (hora) {
+  const mostrarHora = valor => valor.replace(/:00$/, '');
+  document.querySelector('#event-time').textContent = horaFin
+    ? `De ${mostrarHora(hora)} a ${mostrarHora(horaFin)} h`
+    : `${mostrarHora(hora)} h`;
+}
 if (fiesta.lugar || fiesta.direccion) {
   document.querySelector('#event-place').textContent = fiesta.lugar || fiesta.direccion;
 }
@@ -25,13 +34,17 @@ if (fiesta.lugar && fiesta.direccion) {
   direccion.hidden = false;
 }
 const mapa = document.querySelector('#event-map');
-const busqueda = [fiesta.lugar, fiesta.direccion].filter(Boolean).join(', ');
-if (fiesta.mapa.startsWith('https://') || fiesta.direccion) {
-  mapa.href = fiesta.mapa.startsWith('https://')
-    ? fiesta.mapa
-    : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(busqueda)}`;
-  mapa.hidden = false;
+const transporte = document.querySelector('#event-transit');
+if (fiesta.direccion) {
+  const indicaciones = new URL('https://www.google.com/maps/dir/');
+  indicaciones.search = new URLSearchParams({ api: '1', destination: fiesta.direccion });
+  mapa.href = indicaciones.href;
+  indicaciones.searchParams.set('travelmode', 'transit');
+  transporte.href = indicaciones.href;
+  transporte.hidden = false;
 }
+if (fiesta.mapa.startsWith('https://')) mapa.href = fiesta.mapa;
+mapa.hidden = !mapa.hasAttribute('href');
 
 function actualizarContador() {
   const ahora = new Date();
@@ -97,9 +110,10 @@ const calendario = [
   'UID:martina-xv-20270117@invitacion.local',
   'DTSTAMP:20261211T000000Z',
   ...(hora ? [`DTSTART:${fechaIcs(inicio)}`] : ['DTSTART;VALUE=DATE:20270117', 'DTEND;VALUE=DATE:20270118']),
+  ...(fin ? [`DTEND:${fechaIcs(fin)}`] : []),
   'SUMMARY:Los 15 de Martina',
   'DESCRIPTION:Domingo de pileta. Elegante sport de día. Traé ropa para la pileta.',
-  ...(busqueda ? [`LOCATION:${textoIcs(busqueda)}`] : []),
+  ...(destino ? [`LOCATION:${textoIcs(destino)}`] : []),
   'END:VEVENT',
   'END:VCALENDAR'
 ].map(plegarLinea).join('\r\n') + '\r\n';
