@@ -48,15 +48,15 @@ reducedMotion.addEventListener('change', () => scheduleCat());
 
 const dress = document.querySelector('.dress-code');
 if ('IntersectionObserver' in window) {
-  const lookObserver = new IntersectionObserver(entries => {
+  const entranceObserver = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
-      entry.target.classList.add('look-visible');
-      lookObserver.unobserve(entry.target);
+      entry.target.classList.add('in-view');
+      entranceObserver.unobserve(entry.target);
     }
   }, { threshold: .18 });
   dress.classList.add('look-motion');
-  dress.querySelectorAll('[data-look-in]').forEach(piece => lookObserver.observe(piece));
+  invitation.querySelectorAll('[data-look-in], .photo').forEach(piece => entranceObserver.observe(piece));
 }
 
 function fallbackFlight(origin) {
@@ -182,4 +182,51 @@ photoInput.addEventListener('change', async () => {
   frame.image.parentElement.prepend(preview);
   frame.image.parentElement.classList.add('has-preview');
   photoNote.textContent = 'Foto agregada a la vista previa. Para publicarla, guardala en la carpeta fotos.';
+});
+
+const trivia = document.querySelector('#trivia-form');
+const triviaResult = document.querySelector('#trivia-result');
+const correctAnswers = { gata: 'mimichi', artista: 'indio' };
+
+function showSparkles(origin) {
+  for (let index = 0; index < 26; index++) {
+    const sparkle = document.createElement('span');
+    const angle = index * 2.4;
+    const distance = 46 + (index % 8) * 12;
+    sparkle.className = 'quiz-sparkle';
+    sparkle.textContent = index % 3 ? '✦' : '✧';
+    sparkle.style.left = `${origin.x}px`;
+    sparkle.style.top = `${origin.y}px`;
+    sparkle.style.setProperty('--spark-x', `${Math.cos(angle) * distance}px`);
+    sparkle.style.setProperty('--spark-y', `${Math.sin(angle) * distance - 27}px`);
+    sparkle.style.setProperty('--spark-delay', `${index % 6 * 27}ms`);
+    sparkle.addEventListener('animationend', () => sparkle.remove(), { once: true });
+    effects.append(sparkle);
+  }
+}
+
+trivia.addEventListener('change', () => {
+  triviaResult.textContent = '';
+});
+
+trivia.addEventListener('submit', event => {
+  event.preventDefault();
+  if (triviaResult.textContent) return;
+
+  const choices = new FormData(trivia);
+  const score = Object.entries(correctAnswers)
+    .filter(([question, answer]) => choices.get(question) === answer).length;
+
+  if (score === 2) {
+    triviaResult.textContent = '¡Dos de dos! Me conocés un montón ✨';
+    if (!reducedMotion.matches) {
+      const bounds = (event.submitter || triviaResult).getBoundingClientRect();
+      showSparkles({ x: bounds.left + bounds.width / 2, y: bounds.top + bounds.height / 2 });
+    }
+    return;
+  }
+
+  triviaResult.textContent = score === 1
+    ? '¡Acertaste una de dos! ¿Probás de nuevo?'
+    : 'Esta vez fueron cero de dos. ¡Probá de nuevo!';
 });

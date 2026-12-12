@@ -175,6 +175,30 @@
           <span class="gatita-cabeza"><i></i></span>
         </div>
       </div>
+      <section class="trivia" aria-labelledby="trivia-title">
+        <span class="star trivia-star glitter" aria-hidden="true"></span>
+        <h3 id="trivia-title">¿Cuánto me conocés?</h3>
+        <form id="trivia-form">
+          <fieldset>
+            <legend>¿Cómo se llama mi gata?</legend>
+            <div class="trivia-options">
+              <label><input type="radio" name="gata" value="mimichi" required><span>Mimichi</span></label>
+              <label><input type="radio" name="gata" value="lara"><span>Lara</span></label>
+              <label><input type="radio" name="gata" value="luz"><span>Luz</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>¿Cuál es mi artista preferido?</legend>
+            <div class="trivia-options">
+              <label><input type="radio" name="artista" value="callejeros" required><span>Callejeros</span></label>
+              <label><input type="radio" name="artista" value="indio"><span>El Indio Solari</span></label>
+              <label><input type="radio" name="artista" value="britney"><span>Britney Spears</span></label>
+            </div>
+          </fieldset>
+          <button class="primary" type="submit">Ver resultado</button>
+          <p id="trivia-result" role="status"></p>
+        </form>
+      </section>
       <footer>
         <p>¡Te espero!</p>
         <button type="button" class="secondary" id="replay">Volver al sobre</button>

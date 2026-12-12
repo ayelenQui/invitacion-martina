@@ -1,0 +1,11 @@
+Guardá acá las fotos con estos nombres.
+
+martina-chiquita-1.jpg
+martina-chiquita-2.jpg
+gata.jpg
+indio.jpg
+martina-hoy-1.jpg
+martina-hoy-2.jpg
+martina-hoy-3.jpg
+
+Si tus archivos tienen otra extensión, cambiá los valores de data-src en public/index.html.
