@@ -6,18 +6,41 @@
   <meta name="theme-color" content="#fae8ed">
   <meta name="description" content="La invitación a los quince años de Martina.">
   <title>Los 15 de Martina · Invitación</title>
-  <link rel="stylesheet" href="./style.css?v=sobre-corregido">
+  <link rel="stylesheet" href="./style.css?v=entrada-mariposas">
   <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
-  <script type="module" src="./invite.js?v=musica-portada"></script>
+  <script type="module" src="./invite.js?v=entrada-musical"></script>
   <script type="module" src="./fiesta.js"></script>
 </head>
 <body>
-  <audio id="invite-audio" src="./video-games.mp3" preload="auto" autoplay hidden></audio>
-  <button type="button" id="music-toggle" class="secondary music-toggle" aria-controls="invite-audio">
+  <audio id="invite-audio" src="./video-games.mp3" preload="auto" hidden></audio>
+  <button type="button" id="music-toggle" class="secondary music-toggle" aria-controls="invite-audio" hidden>
     Activar música
   </button>
   <main>
-    <section class="cover" id="cover" aria-labelledby="cover-title">
+    <section class="music-entry" id="music-entry" aria-labelledby="music-entry-title">
+      <h1 id="music-entry-title" class="entry-title">Martina</h1>
+      <div class="entry-decor" aria-hidden="true">
+        <img class="entry-ball" src="./recortes/bola.webp" width="327" height="330" alt="" fetchpriority="high">
+        <span class="entry-butterfly entry-butterfly-one entry-butterfly-white">
+          <span class="entry-butterfly-shape"><i></i><i></i><b></b></span>
+        </span>
+        <span class="entry-butterfly entry-butterfly-two entry-butterfly-pink">
+          <span class="entry-butterfly-shape"><i></i><i></i><b></b></span>
+        </span>
+        <span class="entry-butterfly entry-butterfly-three entry-butterfly-pink">
+          <span class="entry-butterfly-shape"><i></i><i></i><b></b></span>
+        </span>
+        <span class="entry-butterfly entry-butterfly-four entry-butterfly-white">
+          <span class="entry-butterfly-shape"><i></i><i></i><b></b></span>
+        </span>
+        <span class="star silver sparkle entry-star-one"></span>
+        <span class="star glitter sparkle entry-star-two"></span>
+      </div>
+      <button type="button" class="primary entry-start" id="entry-start" aria-controls="cover">
+        <span aria-hidden="true">♫</span> Entrar con música
+      </button>
+    </section>
+    <section class="cover" id="cover" aria-labelledby="cover-title" hidden>
       <div class="frame" aria-hidden="true"></div>
       <div class="cover-collage" aria-hidden="true">
         <img class="cover-ball" src="./recortes/bola.webp" alt="">
@@ -26,7 +49,7 @@
       </div>
       <div class="intro">
         <div class="ornament" aria-hidden="true">✧</div>
-        <h1 id="cover-title"><em>Mis</em> 15</h1>
+        <h1 id="cover-title" tabindex="-1"><em>Mis</em> 15</h1>
         <p class="kicker">Estás invitado a mis quince</p>
       </div>
       <div class="scene">

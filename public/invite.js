@@ -1,5 +1,7 @@
 import { addScratchCover } from './scratch.js';
 
+const musicEntry = document.querySelector('#music-entry');
+const entryStart = document.querySelector('#entry-start');
 const cover = document.querySelector('#cover');
 const envelope = document.querySelector('#envelope');
 const satinBow = envelope.querySelector('.satin-bow');
@@ -28,15 +30,15 @@ function playMusic() {
   }
 }
 
-inviteAudio.addEventListener('playing', () => {
-  musicToggle.textContent = 'Pausar música';
-});
-inviteAudio.addEventListener('pause', () => {
-  musicToggle.textContent = 'Activar música';
-});
-inviteAudio.addEventListener('ended', () => {
-  musicToggle.textContent = 'Activar música';
-});
+function updateMusicButton() {
+  const playing = !inviteAudio.paused && !inviteAudio.ended;
+  musicToggle.classList.toggle('is-playing', playing);
+  musicToggle.textContent = playing ? 'Pausar música' : 'Activar música';
+}
+
+inviteAudio.addEventListener('playing', updateMusicButton);
+inviteAudio.addEventListener('pause', updateMusicButton);
+inviteAudio.addEventListener('ended', updateMusicButton);
 
 musicToggle.addEventListener('click', () => {
   musicPausedByGuest = !inviteAudio.paused;
@@ -48,8 +50,15 @@ cover.addEventListener('click', () => {
   if (!inviteAudio.ended) playMusic();
 });
 
-if (!inviteAudio.paused && !inviteAudio.ended) musicToggle.textContent = 'Pausar música';
-playMusic();
+updateMusicButton();
+
+entryStart.addEventListener('click', () => {
+  playMusic();
+  musicEntry.hidden = true;
+  cover.hidden = false;
+  musicToggle.hidden = false;
+  document.querySelector('#cover-title').focus({ preventScroll: true });
+});
 
 if ('IntersectionObserver' in window) {
   const entranceObserver = new IntersectionObserver(entries => {
