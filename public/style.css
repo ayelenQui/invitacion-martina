@@ -224,7 +224,7 @@ footer p{font:400 54px/1.1 var(--script);margin-bottom:10px}
 .particle{position:absolute;font-family:Georgia,serif;animation:fly var(--life) cubic-bezier(.14,.55,.42,1) both}
 .flap{display:inline-block;filter:hue-rotate(105deg) saturate(.76);animation:flap .2s ease-in-out infinite alternate}
 @keyframes flap{to{transform:scaleX(.46) rotate(-8deg)}}
-@keyframes arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes arrive{from{opacity:0}to{opacity:1}}
 @keyframes fly{0%{transform:scale(.23);opacity:0}13%{opacity:1}70%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--turn));opacity:0}}
 @media (max-width:380px){.cover{padding-inline:16px}.frame{inset:8px}.star-a{left:-8%}.star-b{right:-9%}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0s!important;transition-duration:0s!important}}
@@ -506,12 +506,13 @@ footer p{font:400 54px/1.1 var(--script);margin-bottom:10px}
 .portrait-heart-low{bottom:21%;left:2%;rotate:-12deg;font-size:clamp(17px,5vw,27px)}
 @media (prefers-reduced-motion:no-preference){
   .entering .portrait-frame:has(.photo.in-view){
+    transform-origin:top center;
     animation:retrato-flota 2.35s ease-in-out 2;
   }
   .portrait-frame .photo.in-view img:not([hidden]){animation:none}
   @keyframes retrato-flota{
     0%,100%{transform:none}
-    32%{transform:translateY(-3px) scale(1.06)}
+    32%{transform:translateY(2px) scale(1.06)}
     68%{transform:translateY(7px) scale(1.02)}
   }
 }
