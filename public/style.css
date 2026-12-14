@@ -214,6 +214,9 @@ figcaption{font:400 clamp(21px,5.9vw,33px)/1 var(--script);margin-top:9px;overfl
   padding-top:23px;
   border-top:1px solid #d49ab1;
 }
+.favorites .photos{grid-template-columns:repeat(4,minmax(0,1fr))}
+.favorites .polaroid{grid-column:span 2}
+.favorites .polaroid-suga{grid-column:2 / span 2}
 .favorites-star-pink{bottom:-8px;left:-13px;--size:clamp(29px,9vw,46px);--turn:-15deg}
 .favorites-star-silver{top:-11px;right:-12px;--size:clamp(23px,7vw,39px);--turn:10deg}
 .photo-note{font-size:.87rem;margin-top:8px;line-height:1.45}

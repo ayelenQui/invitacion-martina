@@ -6,12 +6,6 @@
   <meta name="theme-color" content="#fae8ed">
   <meta name="description" content="La invitación a los quince años de Martina.">
   <title>Los 15 de Martina · Invitación</title>
-  <link rel="preload" href="./fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=numero-fijo">
-  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
-  <script type="module" src="./invite.js?v=entrada-musical"></script>
-  <script type="module" src="./fiesta.js"></script>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
   <meta property="og:url" content="https://invitacion-martina-woad.vercel.app/">
@@ -23,6 +17,12 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Mis 15 de Martina con un sobre rosa y una bola espejada">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="./fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css?v=suga-raspame">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+  <script type="module" src="./invite.js?v=entrada-musical"></script>
+  <script type="module" src="./fiesta.js"></script>
 </head>
 <body>
   <audio id="invite-audio" src="./video-games.mp3" preload="auto" hidden></audio>
@@ -239,6 +239,13 @@
               <button type="button" class="photo-preview" aria-label="Elegir una foto del Indio"><span aria-hidden="true">+</span></button>
             </div>
             <figcaption>El Indio</figcaption>
+          </figure>
+          <figure class="polaroid polaroid-suga">
+            <div class="photo" data-scratch>
+              <img data-src="./fotos/suga-bts.jpg" alt="SUGA de BTS con una guitarra" hidden>
+              <button type="button" class="photo-preview" aria-label="Elegir una foto de SUGA de BTS"><span aria-hidden="true">+</span></button>
+            </div>
+            <figcaption>SUGA · BTS</figcaption>
           </figure>
         </div>
       </section>
