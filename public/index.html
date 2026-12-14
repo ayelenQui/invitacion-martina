@@ -6,13 +6,16 @@
   <meta name="theme-color" content="#fae8ed">
   <meta name="description" content="La invitación a los quince años de Martina.">
   <title>Los 15 de Martina · Invitación</title>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=sobre-corregido">
   <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
-  <script type="module" src="./invite.js"></script>
+  <script type="module" src="./invite.js?v=sobre-corregido"></script>
   <script type="module" src="./fiesta.js"></script>
 </head>
 <body>
-  <audio id="invite-audio" src="./cancion-martina.mp3" preload="none" hidden></audio>
+  <audio id="invite-audio" src="./video-games.mp3" preload="auto" hidden></audio>
+  <button type="button" id="music-toggle" class="secondary music-toggle" aria-controls="invite-audio">
+    Activar música
+  </button>
   <main>
     <section class="cover" id="cover" aria-labelledby="cover-title">
       <div class="frame" aria-hidden="true"></div>
@@ -37,9 +40,7 @@
           <span class="door door-right" aria-hidden="true"><span class="corner top">❦</span><span class="ribbon"></span><span class="corner bottom">❦</span></span>
           <span class="satin-bow" aria-hidden="true">
             <img src="./recortes/lazo-seda.webp" alt="" width="520" height="476" decoding="async" fetchpriority="high">
-            <span class="silk-layer silk-left"></span>
-            <span class="silk-layer silk-right"></span>
-            <span class="silk-layer silk-knot"></span>
+            <canvas class="silk-fall" width="640" height="736"></canvas>
           </span>
         </button>
       </div>
@@ -55,9 +56,13 @@
         <h2 id="invite-title" tabindex="-1">Martina</h2>
         <p>Soy Martina y me encantaría que me acompañes a festejar mis 15 años.</p>
         <div class="portrait-stage">
-          <div class="portrait-number" aria-hidden="true"><span>1</span><span>5</span></div>
+          <div class="portrait-number" aria-hidden="true">15</div>
           <span class="star portrait-star-left glitter" aria-hidden="true"></span>
           <span class="star portrait-star-right silver sparkle" aria-hidden="true"></span>
+          <span class="star portrait-star-small glitter sparkle" aria-hidden="true"></span>
+          <span class="portrait-heart portrait-heart-left" aria-hidden="true">♡</span>
+          <span class="portrait-heart portrait-heart-right" aria-hidden="true">♥</span>
+          <span class="portrait-heart portrait-heart-low" aria-hidden="true">♡</span>
           <figure class="portrait-frame">
             <div class="photo">
               <img data-src="./fotos/martina-portada.jpg" data-fallback="./fotos/martina-hoy-2.jpg" alt="Foto de Martina en la portada de sus quince" hidden>
@@ -86,6 +91,20 @@
               <button type="button" class="photo-preview" aria-label="Elegir la segunda foto de Martina de chiquita"><span aria-hidden="true">+</span></button>
             </div>
             <figcaption>Otra de chiquita</figcaption>
+          </figure>
+          <figure class="polaroid">
+            <div class="photo infancia-vertical" data-scratch>
+              <img data-src="./fotos/martina-chiquita-3.jpg" alt="Martina de chiquita mandando un beso" hidden>
+              <button type="button" class="photo-preview" aria-label="Elegir la tercera foto de Martina de chiquita"><span aria-hidden="true">+</span></button>
+            </div>
+            <figcaption>Un beso</figcaption>
+          </figure>
+          <figure class="polaroid">
+            <div class="photo infancia-vertical" data-scratch>
+              <img data-src="./fotos/martina-chiquita-4.jpg" alt="Martina de chiquita con un buzo rosa" hidden>
+              <button type="button" class="photo-preview" aria-label="Elegir la cuarta foto de Martina de chiquita"><span aria-hidden="true">+</span></button>
+            </div>
+            <figcaption>De rosa</figcaption>
           </figure>
         </div>
       </section>
@@ -125,15 +144,21 @@
       <section class="location" aria-labelledby="location-title">
         <div class="location-pin" aria-hidden="true"><span></span></div>
         <h3 id="location-title">¿Cómo llegar?</h3>
-        <p id="event-place">Dirección de la quinta a confirmar</p>
-        <p id="event-address" hidden></p>
-        <div class="location-actions">
-          <a class="secondary map-link" id="event-map" target="_blank" rel="noopener" hidden>Cómo llegar con Google Maps</a>
-          <a class="secondary map-link" id="event-transit" target="_blank" rel="noopener" hidden>Ir en colectivo</a>
+        <div class="location-address">
+          <p id="event-place">Dirección de la quinta a confirmar</p>
+          <p id="event-address" hidden></p>
         </div>
+        <a class="primary location-map" id="event-map" target="_blank" rel="noopener" hidden>Cómo llegar con Google Maps</a>
         <div class="location-transit">
           <h4>Colectivos por la zona</h4>
-          <p>236, 242 y 621 por el corredor de Av. Carlos Casares. Consultá en Google Maps qué ramal y parada te convienen el domingo.</p>
+          <ul class="colectivos" role="list">
+            <li aria-label="Línea 236">236</li>
+            <li aria-label="Línea 242">242</li>
+            <li aria-label="Línea 621">621</li>
+          </ul>
+          <p>Por el corredor de <strong>Av. Carlos Casares</strong>.</p>
+          <p>Consultá en Google Maps qué ramal y parada te convienen el domingo.</p>
+          <a class="secondary location-bus" id="event-transit" target="_blank" rel="noopener" hidden>Ir en colectivo</a>
         </div>
       </section>
       <section class="save-date" aria-labelledby="countdown-title">
@@ -183,26 +208,24 @@
       </section>
       <input type="file" accept="image/*" id="photo-input" hidden>
       <p class="photo-note" id="photo-note" aria-live="polite">Tocá un marco para previsualizar una foto en tu dispositivo.</p>
-      <div class="gatita" aria-hidden="true">
-        <div class="gatita-dibujo">
-          <span class="gatita-cola"></span>
-          <span class="gatita-pata pata-atras"></span><span class="gatita-pata pata-adelante"></span>
-          <span class="gatita-cuerpo"></span>
-          <span class="gatita-pata pata-atras cerca"></span><span class="gatita-pata pata-adelante cerca"></span>
-          <span class="gatita-cabeza"><i></i></span>
-        </div>
-      </div>
       <section class="rsvp" aria-labelledby="rsvp-title">
         <span class="star rsvp-star silver sparkle" aria-hidden="true"></span>
         <h3 id="rsvp-title">¿Venís a mis 15?</h3>
-        <button type="button" class="primary" id="rsvp-yes" data-whatsapp=""><span aria-hidden="true">♡</span> Asistiré</button>
+        <button type="button" class="primary" id="rsvp-yes" data-whatsapp="5491151381728"><span aria-hidden="true">♡</span> Asistiré</button>
         <p id="rsvp-status" role="status"></p>
         <a class="secondary map-link" id="rsvp-whatsapp" target="_blank" rel="noopener" hidden>Confirmar por WhatsApp</a>
+      </section>
+      <section class="recuerdos-video" aria-labelledby="recuerdos-video-title">
+        <h3 id="recuerdos-video-title">Un poquito de mi historia</h3>
+        <video id="recuerdos-video" controls muted playsinline preload="none"
+          poster="./recuerdos/portada.jpg" width="640" height="800"
+          aria-label="Once fotos de Martina, desde su infancia hasta hoy">
+          <source src="./recuerdos/mini-video.mp4" type="video/mp4">
+        </video>
       </section>
       <footer>
         <p>¡Te espero!</p>
         <button type="button" class="secondary" id="replay">Volver al sobre</button>
-        <button type="button" class="cat-toggle" id="cat-toggle" aria-pressed="false">Pausar gatita</button>
       </footer>
     </section>
   </main>

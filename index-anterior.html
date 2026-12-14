@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fae8ed">
+  <meta name="description" content="La invitación a los quince años de Martina.">
+  <title>Los 15 de Martina · Invitación</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+  <script type="module" src="./invite.js"></script>
+</head>
+<body>
+  <main>
+    <section class="cover" id="cover" aria-labelledby="cover-title">
+      <div class="frame" aria-hidden="true"></div>
+      <div class="intro">
+        <div class="ornament" aria-hidden="true">✧</div>
+        <h1 id="cover-title"><em>Mis</em> 15</h1>
+        <p class="kicker">Estás invitado a mis quince</p>
+      </div>
+      <div class="scene">
+        <span class="star star-a" aria-hidden="true">✦</span>
+        <span class="star star-b" aria-hidden="true">✧</span>
+        <span class="star star-c" aria-hidden="true">✦</span>
+        <span class="star star-d" aria-hidden="true">✦</span>
+        <button type="button" class="envelope" id="envelope" aria-label="Abrir el sobre" aria-controls="invite" aria-expanded="false">
+          <span class="letter" aria-hidden="true"><span>Mis quince</span><b>♡</b></span>
+          <span class="door door-left" aria-hidden="true"><span class="corner top">❦</span><span class="ribbon"></span><span class="corner bottom">❦</span></span>
+          <span class="door door-right" aria-hidden="true"><span class="corner top">❦</span><span class="ribbon"></span><span class="corner bottom">❦</span></span>
+          <span class="seal" aria-hidden="true">XV</span>
+        </button>
+      </div>
+      <div class="cover-action">
+        <button type="button" class="primary" id="open" aria-controls="invite" aria-expanded="false"><span aria-hidden="true">♡</span> Abrir invitación</button>
+      </div>
+    </section>
+    <section class="invitation" id="invite" aria-labelledby="invite-title" hidden>
+      <header class="invite-card">
+        <div class="ornament" aria-hidden="true">✧</div>
+        <p class="kicker">Mis quince años</p>
+        <h2 id="invite-title" tabindex="-1">Martina</h2>
+        <p>Quiero que estés conmigo en un domiingo llena de música, baile y pileta.</p>
+        <span class="tiny-heart" aria-hidden="true">♡</span>
+      </header>
+      <section class="event" aria-labelledby="event-title">
+        <span class="tape" aria-hidden="true"></span>
+        <!-- Reemplazá la fecha, la hora y el lugar, y quitá el aviso de muestra. -->
+        <p class="demo">Datos de muestra</p>
+        <h3 id="event-title">La fiesta</h3>
+        <dl>
+          <div><dt>Cuándo</dt><dd>Domingo 17 de enero de 2027</dd><dd>21:30 h</dd></div>
+          <div><dt>Dónde</dt><dd>Lugar a confirmar</dd></div>
+        </dl>
+      </section>
+      <section class="memories" aria-labelledby="memories-title">
+        <h3 id="memories-title">Mis recuerdos</h3>
+        <!-- Para publicar tus fotos, agregá src a cada img y quitá su atributo hidden. -->
+        <div class="photos">
+          <figure class="polaroid"><div class="photo"><span aria-hidden="true">♡</span><img alt="Foto de Martina de chiquita" hidden></div><figcaption>De chiquita</figcaption></figure>
+          <figure class="polaroid"><div class="photo"><span aria-hidden="true">✧</span><img alt="Foto de Martina hoy" hidden></div><figcaption>Hoy</figcaption></figure>
+        </div>
+        <button type="button" class="secondary" id="photos-button">Probar con mis fotos</button>
+        <input type="file" accept="image/*" multiple id="photo-input" hidden>
+        <p class="photo-note" id="photo-note" aria-live="polite">Podés previsualizar hasta dos fotos en este dispositivo.</p>
+      </section>
+      <footer>
+        <p>¡Te espero!</p>
+        <button type="button" class="secondary" id="replay">Volver al sobre</button>
+      </footer>
+    </section>
+  </main>
+  <div id="effects" aria-hidden="true"></div>
+  <noscript>Activá JavaScript para abrir esta invitación.</noscript>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fae8ed">
+  <meta name="description" content="La invitación a los quince años de Martina.">
+  <title>Los 15 de Martina · Invitación</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+  <script type="module" src="./invite.js"></script>
+  <script type="module" src="./fiesta.js"></script>
+</head>
+<body>
+  <main>
+    <section class="cover" id="cover" aria-labelledby="cover-title">
+      <div class="frame" aria-hidden="true"></div>
+      <div class="intro">
+        <div class="ornament" aria-hidden="true">✧</div>
+        <h1 id="cover-title"><em>Mis</em> 15</h1>
+        <p class="kicker">Estás invitado a mis quince</p>
+      </div>
+      <div class="scene">
+        <span class="star star-a glitter" aria-hidden="true"></span>
+        <span class="star star-b silver sparkle" aria-hidden="true"></span>
+        <span class="star star-c glitter" aria-hidden="true"></span>
+        <span class="star star-d silver sparkle" aria-hidden="true"></span>
+        <button type="button" class="envelope" id="envelope" aria-label="Abrir el sobre" aria-controls="invite" aria-expanded="false">
+          <span class="letter" aria-hidden="true"><span>Mis quince</span><b>♡</b></span>
+          <span class="door door-left" aria-hidden="true"><span class="corner top">❦</span><span class="ribbon"></span><span class="corner bottom">❦</span></span>
+          <span class="door door-right" aria-hidden="true"><span class="corner top">❦</span><span class="ribbon"></span><span class="corner bottom">❦</span></span>
+          <span class="seal" aria-hidden="true">XV</span>
+        </button>
+      </div>
+      <div class="cover-action">
+        <button type="button" class="primary" id="open" aria-controls="invite" aria-expanded="false"><span aria-hidden="true">♡</span> Abrir invitación</button>
+      </div>
+    </section>
+    <section class="invitation" id="invite" aria-labelledby="invite-title" hidden>
+      <header class="invite-card">
+        <div class="ornament" aria-hidden="true">✧</div>
+        <p class="kicker">Mis quince años</p>
+        <h2 id="invite-title" tabindex="-1">Martina</h2>
+        <p>Quiero que estés conmigo para celebrar mis quince en un domingo de pileta.</p>
+        <span class="tiny-heart" aria-hidden="true">♡</span>
+      </header>
+      <section class="event" aria-labelledby="event-title">
+        <span class="tape" aria-hidden="true"></span>
+        <h3 id="event-title">La fiesta</h3>
+        <dl>
+          <div><dt>Cuándo</dt><dd><time datetime="2027-01-17">Domingo 17 de enero de 2027</time></dd><dd id="event-time">Hora a confirmar</dd></div>
+          <div><dt>Dónde</dt><dd id="event-place">Lugar a confirmar</dd><dd id="event-address" hidden></dd></div>
+        </dl>
+        <a class="secondary map-link" id="event-map" target="_blank" rel="noopener" hidden>Ver ubicación</a>
+      </section>
+      <section class="save-date" aria-labelledby="countdown-title">
+        <h3 id="countdown-title">Falta para mis 15</h3>
+        <div class="countdown" id="countdown" role="timer" aria-label="Cuenta regresiva para los 15 de Martina">
+          <div><span data-count>—</span><small>Días</small></div>
+          <div><span data-count>—</span><small>Horas</small></div>
+          <div><span data-count>—</span><small>Minutos</small></div>
+          <div><span data-count>—</span><small>Segundos</small></div>
+        </div>
+        <div class="month-card">
+          <table class="month">
+            <caption>Enero <b>2027</b></caption>
+            <thead><tr><th scope="col"><abbr title="Lunes">Lu</abbr></th><th scope="col"><abbr title="Martes">Ma</abbr></th><th scope="col"><abbr title="Miércoles">Mi</abbr></th><th scope="col"><abbr title="Jueves">Ju</abbr></th><th scope="col"><abbr title="Viernes">Vi</abbr></th><th scope="col"><abbr title="Sábado">Sá</abbr></th><th scope="col"><abbr title="Domingo">Do</abbr></th></tr></thead>
+            <tbody>
+                <tr><td></td><td></td><td></td><td></td><td>1</td><td>2</td><td>3</td></tr>
+                <tr><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+                <tr><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td><time datetime="2027-01-17" aria-label="Domingo 17, día de la fiesta">17</time></td></tr>
+                <tr><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td></tr>
+                <tr><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td></tr>
+            </tbody>
+          </table>
+          <a class="secondary calendar-link" id="save-date" download="los-15-de-martina.ics">Agendar la fecha</a>
+        </div>
+      </section>
+      <section class="dress-code" aria-labelledby="dress-title">
+        <h3 id="dress-title">¿Cómo venir?</h3>
+        <p>Vení de <strong>elegante sport de día</strong> y traé <strong>ropa para la pileta</strong>.</p>
+        <div class="outfits">
+          <figure>
+            <img class="outfit-day" src="./looks/maniquies.webp" alt="Maniquí con un conjunto claro de verano, elegante sport" width="960" height="640" loading="lazy">
+            <figcaption>Elegante sport</figcaption>
+          </figure>
+          <figure>
+            <img class="outfit-pool" src="./looks/maniquies.webp" alt="Maniquí con traje de baño rosa de una pieza" width="960" height="640" loading="lazy">
+            <figcaption>Para la pileta</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="memories" aria-labelledby="memories-title">
+        <h3 id="memories-title">Mis recuerdos</h3>
+        <div class="photos">
+          <span class="star collage-star-a glitter" aria-hidden="true"></span>
+          <span class="star collage-star-b silver sparkle" aria-hidden="true"></span>
+          <span class="star collage-star-c glitter" aria-hidden="true"></span>
+          <figure class="polaroid">
+            <div class="photo">
+              <img data-src="./fotos/martina-chiquita-1.jpg" alt="Primera foto de Martina de chiquita" hidden>
+              <button type="button" class="photo-preview" aria-label="Elegir la primera foto de Martina de chiquita"><span aria-hidden="true">+</span></button>
+            </div>
+            <figcaption>De chiquita</figcaption>
+          </figure>
+          <figure class="polaroid">
+            <div class="photo">
+              <img data-src="./fotos/martina-chiquita-2.jpg" alt="Segunda foto de Martina de chiquita" hidden>
+              <button type="button" class="photo-preview" aria-label="Elegir la segunda foto de Martina de chiquita"><span aria-hidden="true">+</span></button>
+            </div>
+            <figcaption>Otra de chiquita</figcaption>
+          </figure>
+          <figure class="polaroid">
+            <div class="photo">
+              <img data-src="./fotos/gata.jpg" alt="La gata de Martina" hidden>
+              <button type="button" class="photo-preview" aria-label="Elegir una foto de la gata de Martina"><span aria-hidden="true">+</span></button>
+            </div>
+            <figcaption>Mi gata</figcaption>
+          </figure>
+          <figure class="polaroid">
+            <div class="photo">
+              <img data-src="./fotos/indio.jpg" alt="Foto del Indio" hidden>
+              <button type="button" class="photo-preview" aria-label="Elegir una foto del Indio"><span aria-hidden="true">+</span></button>
+            </div>
+            <figcaption>El Indio</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="martina-today" aria-labelledby="today-title">
+        <h3 id="today-title">Martina hoy</h3>
+        <div class="today-collage">
+          <span class="star today-star-pink glitter" aria-hidden="true"></span>
+          <span class="star today-star-silver silver sparkle" aria-hidden="true"></span>
+          <figure class="today-frame today-frame-main">
+            <span class="tape" aria-hidden="true"></span>
+            <div class="photo">
+              <img data-src="./fotos/martina-hoy-1.jpg" alt="Foto principal de Martina ahora" hidden>
+              <button type="button" class="photo-preview" aria-label="Elegir la primera foto actual de Martina"><span aria-hidden="true">+</span></button>
+            </div>
+          </figure>
+          <figure class="today-frame today-frame-side">
+            <div class="photo">
+              <img data-src="./fotos/martina-hoy-2.jpg" alt="Segunda foto de Martina ahora" hidden>
+              <button type="button" class="photo-preview" aria-label="Elegir la segunda foto actual de Martina"><span aria-hidden="true">+</span></button>
+            </div>
+          </figure>
+          <figure class="today-frame today-frame-bottom">
+            <span class="tape" aria-hidden="true"></span>
+            <div class="photo">
+              <img data-src="./fotos/martina-hoy-3.jpg" alt="Tercera foto de Martina ahora" hidden>
+              <button type="button" class="photo-preview" aria-label="Elegir la tercera foto actual de Martina"><span aria-hidden="true">+</span></button>
+            </div>
+          </figure>
+        </div>
+      </section>
+      <input type="file" accept="image/*" id="photo-input" hidden>
+      <p class="photo-note" id="photo-note" aria-live="polite">Tocá un marco para previsualizar una foto en tu dispositivo.</p>
+      <div class="gatita" aria-hidden="true">
+        <div class="gatita-dibujo">
+          <span class="gatita-cola"></span>
+          <span class="gatita-pata pata-atras"></span><span class="gatita-pata pata-adelante"></span>
+          <span class="gatita-cuerpo"></span>
+          <span class="gatita-pata pata-atras cerca"></span><span class="gatita-pata pata-adelante cerca"></span>
+          <span class="gatita-cabeza"><i></i></span>
+        </div>
+      </div>
+      <footer>
+        <p>¡Te espero!</p>
+        <button type="button" class="secondary" id="replay">Volver al sobre</button>
+      </footer>
+    </section>
+  </main>
+  <div id="effects" aria-hidden="true"></div>
+  <noscript>Activá JavaScript para abrir esta invitación.</noscript>
+</body>
+</html>

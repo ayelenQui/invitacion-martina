@@ -2,53 +2,49 @@ import { addScratchCover } from './scratch.js';
 
 const cover = document.querySelector('#cover');
 const envelope = document.querySelector('#envelope');
+const satinBow = envelope.querySelector('.satin-bow');
+const bowImage = satinBow?.querySelector('img');
+const bowCanvas = satinBow?.querySelector('canvas');
 const openButton = document.querySelector('#open');
 const invitation = document.querySelector('#invite');
 const title = document.querySelector('#invite-title');
 const effects = document.querySelector('#effects');
 const openingWhite = document.querySelector('#opening-white');
 const inviteAudio = document.querySelector('#invite-audio');
+const musicToggle = document.querySelector('#music-toggle');
+const memoriesVideo = document.querySelector('#recuerdos-video');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const cat = document.querySelector('.gatita');
-const catDrawing = cat.querySelector('.gatita-dibujo');
-const catToggle = document.querySelector('#cat-toggle');
 const animation = reducedMotion.matches ? null : import('./flight.js').catch(() => null);
 let opening = false;
-let nextWalk;
-let fromRight = false;
-let catPaused = false;
+let musicPausedByGuest = false;
 
-function stopCat() {
-  window.clearTimeout(nextWalk);
-  cat.classList.remove('is-walking');
-}
-
-function scheduleCat(delay = 750) {
-  stopCat();
-  if (invitation.hidden || document.hidden || reducedMotion.matches || catPaused) return;
-
-  function walk() {
-    cat.classList.toggle('from-right', fromRight);
-    cat.classList.add('is-walking');
-    fromRight = !fromRight;
-    nextWalk = window.setTimeout(walk, 18000);
+function playMusic() {
+  if (!musicPausedByGuest && inviteAudio.paused) {
+    try {
+      inviteAudio.play()?.catch(() => {});
+    } catch {
+      // Audio access is independent of opening the invitation.
+    }
   }
-
-  nextWalk = window.setTimeout(walk, delay);
 }
 
-catDrawing.addEventListener('animationend', event => {
-  if (event.target === catDrawing) cat.classList.remove('is-walking');
+inviteAudio.addEventListener('playing', () => {
+  musicToggle.textContent = 'Pausar música';
+});
+inviteAudio.addEventListener('pause', () => {
+  musicToggle.textContent = 'Activar música';
+});
+inviteAudio.addEventListener('ended', () => {
+  musicToggle.textContent = 'Activar música';
 });
 
-catToggle.addEventListener('click', () => {
-  catPaused = !catPaused;
-  catToggle.setAttribute('aria-pressed', String(catPaused));
-  scheduleCat();
+musicToggle.addEventListener('click', () => {
+  musicPausedByGuest = !inviteAudio.paused;
+  if (musicPausedByGuest) inviteAudio.pause();
+  else playMusic();
 });
 
-document.addEventListener('visibilitychange', () => scheduleCat());
-reducedMotion.addEventListener('change', () => scheduleCat());
+playMusic();
 
 if ('IntersectionObserver' in window) {
   const entranceObserver = new IntersectionObserver(entries => {
@@ -59,6 +55,177 @@ if ('IntersectionObserver' in window) {
     }
   }, { threshold: .18 });
   invitation.querySelectorAll('.photo').forEach(piece => entranceObserver.observe(piece));
+
+  const videoObserver = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    videoObserver.disconnect();
+    if (!reducedMotion.matches && memoriesVideo.paused && memoriesVideo.currentTime === 0) {
+      memoriesVideo.play().catch(() => {});
+    }
+  }, { threshold: .5 });
+  videoObserver.observe(memoriesVideo);
+}
+
+const ribbonSource = [
+  [261, 141, 292, 144],
+  [264, 187, 340, 181],
+  [278, 252, 411, 252],
+  [313, 335, 460, 336],
+  [348, 407, 497, 405],
+  [395, 476, 520, 455]
+];
+
+const ribbonPoses = [
+  ribbonSource,
+  [[261, 146, 294, 139], [294, 182, 321, 140], [351, 223, 394, 154], [419, 248, 451, 176], [474, 268, 510, 193], [545, 268, 568, 209]],
+  [[257, 146, 275, 118], [299, 174, 315, 115], [355, 201, 379, 127], [418, 229, 443, 150], [490, 250, 507, 174], [540, 231, 556, 169]],
+  [[294, 174, 310, 145], [336, 198, 351, 153], [389, 228, 413, 169], [456, 251, 475, 187], [511, 241, 531, 178], [545, 214, 563, 154]],
+  [[305, 237, 338, 263], [342, 274, 382, 281], [376, 315, 440, 316], [392, 390, 450, 384], [406, 467, 457, 454], [427, 522, 469, 500]],
+  [[362, 524, 405, 535], [367, 553, 414, 557], [385, 576, 440, 570], [415, 601, 471, 582], [451, 623, 502, 603], [496, 650, 533, 628]]
+];
+
+function smoothPart(value, start, end) {
+  const x = Math.min(1, Math.max(0, (value - start) / (end - start)));
+  return x * x * (3 - 2 * x);
+}
+
+function drawSatinStrip(ctx, image, sections) {
+  // Map two textured triangles per cross section so the folds in the photo bend with the cloth.
+  function patch(s, d) {
+    const [x0, y0, x1, y1, x2, y2] = s;
+    const [u0, v0, u1, v1, u2, v2] = d;
+    const det = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0);
+    const a = ((u1 - u0) * (y2 - y0) - (u2 - u0) * (y1 - y0)) / det;
+    const b = ((v1 - v0) * (y2 - y0) - (v2 - v0) * (y1 - y0)) / det;
+    const c = ((u2 - u0) * (x1 - x0) - (u1 - u0) * (x2 - x0)) / det;
+    const e = ((v2 - v0) * (x1 - x0) - (v1 - v0) * (x2 - x0)) / det;
+    const mx = (u0 + u1 + u2) / 3;
+    const my = (v0 + v1 + v2) / 3;
+    ctx.save();
+    ctx.beginPath();
+    [[u0, v0], [u1, v1], [u2, v2]].forEach(([u, v], index) => {
+      // Slight overlap prevents antialiasing seams between adjoining triangles.
+      const length = Math.hypot(u - mx, v - my) || 1;
+      const x = u + .7 * (u - mx) / length;
+      const y = v + .7 * (v - my) / length;
+      if (index === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+    ctx.clip();
+    ctx.transform(a, b, c, e, u0 - a * x0 - c * y0, v0 - b * x0 - e * y0);
+    ctx.drawImage(image, 0, 0);
+    ctx.restore();
+  }
+
+  for (let index = 1; index < ribbonSource.length; index++) {
+    const corners = (rows, left) => {
+      const upper = rows[index - 1];
+      const lower = rows[index];
+      return left ? [...upper, ...lower.slice(0, 2)] : [...upper.slice(2), ...lower];
+    };
+    patch(corners(ribbonSource, true), corners(sections, true));
+    patch(corners(ribbonSource, false), corners(sections, false));
+  }
+}
+
+function animateSatinBow(duration) {
+  const image = bowImage;
+  const canvas = bowCanvas;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const leftTail = new Path2D('M 248 129 L 257 154 L 252 484 L -5 484 L -5 397 Q 74 230 158 179 Z');
+  const leftLoop = new Path2D('M 0 -4 H 260 V 132 L 160 180 L 136 207 H 0 Z');
+  const rightLoop = new Path2D('M 258 -4 H 527 V 214 H 390 L 349 173 L 267 150 Z');
+  const knot = new Path2D('M 230 101 Q 252 88 283 102 L 284 151 Q 256 161 231 145 Z');
+  const times = [0, .21, .48, .64, .82, 1];
+
+  function piece(mask, scale, rotation, opacity, x = 0) {
+    if (opacity <= 0) return;
+    ctx.save();
+    ctx.globalAlpha = opacity;
+    ctx.translate(260 + x, 126);
+    ctx.rotate(rotation);
+    ctx.scale(scale, .48 + scale * .52);
+    ctx.translate(-260, -126);
+    ctx.clip(mask);
+    ctx.drawImage(image, 0, 0);
+    ctx.restore();
+  }
+
+  function stars(sections, t) {
+    const colors = ['#ffeebd', '#fff9f9', '#d94984', '#f4b866'];
+    for (let i = 0; i < 11; i++) {
+      const age = (t - .61 - i * .021) / .19;
+      if (age <= 0 || age >= 1) continue;
+      const [x, y, right, bottom] = sections[3 + i % 3];
+      const angle = i * 2.4;
+      const radius = (i % 3 === 0 ? 17 : 10) * Math.sin(Math.PI * age);
+      ctx.save();
+      ctx.globalAlpha = Math.sin(Math.PI * age);
+      ctx.translate((x + right) / 2 + Math.cos(angle) * (24 + 65 * age), (y + bottom) / 2 + Math.sin(angle) * (24 + 58 * age) - 24);
+      ctx.rotate(angle / 4);
+      ctx.fillStyle = colors[i % colors.length];
+      ctx.strokeStyle = '#a55970';
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      for (let point = 0; point < 8; point++) {
+        const turn = point * Math.PI / 4;
+        const tip = point % 2 ? radius * .24 : radius;
+        ctx.lineTo(Math.cos(turn) * tip, Math.sin(turn) * tip);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  function draw(elapsed) {
+    const t = Math.min(1, elapsed / duration);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (t === 1 || reducedMotion.matches) return false;
+
+    ctx.translate(60, 20);
+    const phase = times.findIndex(time => time > t);
+    const amount = smoothPart(t, times[phase - 1], times[phase]);
+    const sections = ribbonPoses[phase - 1].map((row, index) =>
+      row.map((value, coordinate) => value + (ribbonPoses[phase][index][coordinate] - value) * amount)
+    );
+    const slack = smoothPart(t, .13, .61);
+    const pull = smoothPart(t, .06, .56);
+    const knotLoose = smoothPart(t, .33, .65);
+
+    piece(leftTail, 1 - slack * .91, -.44 * slack, 1 - smoothPart(t, .47, .65), 14 * slack);
+    ctx.globalAlpha = 1 - smoothPart(t, .91, 1);
+    drawSatinStrip(ctx, image, sections);
+    ctx.globalAlpha = 1;
+    piece(leftLoop, 1 - slack * .97, -.15 * slack, 1 - smoothPart(t, .52, .65), 8 * slack);
+    piece(rightLoop, 1 - pull * .97, .26 * pull, 1 - smoothPart(t, .47, .61), 14 * pull);
+    piece(knot, 1 - knotLoose * .46, .30 * knotLoose, 1 - knotLoose, 22 * knotLoose);
+    stars(sections, t);
+
+    // The real bow stays visible at rest and blends into the deforming fabric as it starts moving.
+    ctx.globalAlpha = 1 - smoothPart(t, 0, .07);
+    ctx.drawImage(image, 0, 0);
+    ctx.globalAlpha = 1;
+    return true;
+  }
+
+  const start = performance.now();
+  function frame(now) {
+    if (cover.hidden || !cover.classList.contains('is-untying')) return;
+    try {
+      if (!draw(now - start)) return;
+      satinBow.classList.add('is-silk-playing');
+      window.requestAnimationFrame(frame);
+    } catch {
+      satinBow.classList.remove('is-silk-playing');
+    }
+  }
+  window.requestAnimationFrame(frame);
 }
 
 function fallbackFlight(origin) {
@@ -84,15 +251,13 @@ function reveal() {
   invitation.classList.add('entering');
   document.documentElement.scrollTop = 0;
   title.focus({ preventScroll: true });
-  scheduleCat(18000);
   opening = false;
 }
 
 function openInvitation() {
   if (opening || cover.hidden) return;
   opening = true;
-  // Start playback inside the tap handler so mobile browsers can allow sound.
-  inviteAudio.play().catch(() => {});
+  if (!inviteAudio.ended) playMusic();
   envelope.setAttribute('aria-expanded', 'true');
   openButton.setAttribute('aria-expanded', 'true');
   if (reducedMotion.matches) {
@@ -100,36 +265,47 @@ function openInvitation() {
     return;
   }
 
-  const bounds = envelope.getBoundingClientRect();
-  const origin = { x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2 };
+  const canDrawBow = Boolean(bowCanvas && bowImage?.naturalWidth && typeof Path2D === 'function');
+  const untieDuration = canDrawBow ? 4400 : 650;
   cover.classList.add('is-untying');
-  window.setTimeout(() => { cover.classList.add('is-opening'); }, 2900);
+  window.setTimeout(() => { cover.classList.add('is-opening'); }, untieDuration);
   window.setTimeout(async () => {
     let module;
     if (animation) module = await Promise.race([animation, new Promise(resolve => setTimeout(resolve, 180))]);
     if (reducedMotion.matches || !cover.classList.contains('is-opening')) return;
+    const bounds = envelope.getBoundingClientRect();
+    const origin = { x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2 };
     try {
       if (module) module.fly(effects, origin);
       else fallbackFlight(origin);
     } catch {
       fallbackFlight(origin);
     }
-  }, 3250);
-  window.setTimeout(() => { openingWhite.hidden = false; }, 3650);
-  window.setTimeout(reveal, 4160);
-  window.setTimeout(() => { openingWhite.hidden = true; }, 4900);
+  }, untieDuration + 980);
+  window.setTimeout(() => { openingWhite.hidden = false; }, untieDuration + 1410);
+  window.setTimeout(reveal, untieDuration + 1890);
+  window.setTimeout(() => { openingWhite.hidden = true; }, untieDuration + 2650);
+
+  // Schedule the reveal before attempting the optional canvas effect.
+  if (canDrawBow) {
+    try {
+      animateSatinBow(untieDuration);
+    } catch {
+      satinBow.classList.remove('is-silk-playing');
+    }
+  }
 }
 
 envelope.addEventListener('click', openInvitation);
 openButton.addEventListener('click', openInvitation);
 document.querySelector('#replay').addEventListener('click', () => {
-  inviteAudio.pause();
-  inviteAudio.currentTime = 0;
+  memoriesVideo.pause();
+  memoriesVideo.currentTime = 0;
   cover.classList.remove('is-untying', 'is-opening');
+  satinBow?.classList.remove('is-silk-playing');
   openingWhite.hidden = true;
   invitation.classList.remove('entering');
   invitation.hidden = true;
-  stopCat();
   cover.hidden = false;
   envelope.setAttribute('aria-expanded', 'false');
   openButton.setAttribute('aria-expanded', 'false');
