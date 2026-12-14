@@ -44,6 +44,11 @@ musicToggle.addEventListener('click', () => {
   else playMusic();
 });
 
+cover.addEventListener('click', () => {
+  if (!inviteAudio.ended) playMusic();
+});
+
+if (!inviteAudio.paused && !inviteAudio.ended) musicToggle.textContent = 'Pausar música';
 playMusic();
 
 if ('IntersectionObserver' in window) {

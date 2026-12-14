@@ -8,11 +8,11 @@
   <title>Los 15 de Martina · Invitación</title>
   <link rel="stylesheet" href="./style.css?v=sobre-corregido">
   <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
-  <script type="module" src="./invite.js?v=sobre-corregido"></script>
+  <script type="module" src="./invite.js?v=musica-portada"></script>
   <script type="module" src="./fiesta.js"></script>
 </head>
 <body>
-  <audio id="invite-audio" src="./video-games.mp3" preload="auto" hidden></audio>
+  <audio id="invite-audio" src="./video-games.mp3" preload="auto" autoplay hidden></audio>
   <button type="button" id="music-toggle" class="secondary music-toggle" aria-controls="invite-audio">
     Activar música
   </button>
@@ -156,7 +156,7 @@
             <li aria-label="Línea 242">242</li>
             <li aria-label="Línea 621">621</li>
           </ul>
-          <p>Por el corredor de <strong>Av. Carlos Casares</strong>.</p>
+          <p> <strong>Av. Carlos Casares</strong>.</p>
           <p>Consultá en Google Maps qué ramal y parada te convienen el domingo.</p>
           <a class="secondary location-bus" id="event-transit" target="_blank" rel="noopener" hidden>Ir en colectivo</a>
         </div>
