@@ -1,0 +1,164 @@
+.rsvp-pool {
+  margin: 24px auto 34px;
+  padding: clamp(12px, 4vw, 22px);
+  border: 1px solid #dfa1bd;
+  border-radius: 24px;
+  background: #fff7fa;
+  box-shadow: 0 9px 22px #7d304c1a;
+  text-align: center;
+}
+
+.rsvp-pool h3 {
+  margin: 0;
+  font: 650 clamp(23px, 6.5vw, 36px)/1.15 var(--serif, Georgia, serif);
+}
+
+.rsvp-pool-count {
+  margin: 9px 0 15px;
+  color: #83154b;
+  font-weight: 750;
+}
+
+.rsvp-pool-water {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: 156px;
+  padding: 20px 10px;
+  border: 5px solid #fafaff;
+  border-radius: 30px;
+  background:
+    radial-gradient(ellipse at 50% 100%, transparent 52%, #ffffff75 55%, #ffffff75 60%, transparent 63%) 0 0 / 40px 25px,
+    linear-gradient(145deg, #d4f8fc, #8addf1 63%, #81d6ee);
+  box-shadow: 0 0 0 2px #78bed2, inset 0 0 0 2px #62afcc;
+  color: #17414f;
+}
+
+.rsvp-pool-empty { margin: 0; padding: 5px; font-weight: 700; }
+
+.rsvp-pool-water ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+  gap: 10px 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rsvp-pool-water li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 3px;
+  min-width: 0;
+}
+
+.rsvp-pool-water li > span:last-child {
+  max-width: 100%;
+  padding: 2px 5px;
+  border-radius: 8px;
+  background: #f9feff;
+  overflow-wrap: anywhere;
+  font-size: .76rem;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.rsvp-pool-form {
+  display: grid;
+  justify-items: center;
+  gap: 11px;
+  max-width: 390px;
+  margin: 16px auto 0;
+}
+
+.rsvp-pool-form > label, .rsvp-pool-form legend { font-weight: 750; }
+
+.rsvp-pool-form > input {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #ae567d;
+  border-radius: 10px;
+  background: #fff;
+  color: #672949;
+  font: inherit;
+}
+
+.rsvp-pool-form fieldset {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.rsvp-pool-form legend { margin: 0 auto 9px; }
+
+.rsvp-cat-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.rsvp-cat-choice {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  min-width: 0;
+  padding: 4px;
+  border: 2px solid #fff;
+  border-radius: 14px;
+  background: var(--cat-color);
+  box-shadow: 0 1px 5px #244c5845;
+  cursor: pointer;
+}
+
+.rsvp-cat-choice input {
+  position: absolute;
+  z-index: 1;
+  top: 5px;
+  left: 5px;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: #960953;
+}
+
+.rsvp-cat-chip {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background-color: var(--cat-color);
+  background-image: url('./recortes/gatitos-pileta.webp');
+  background-size: 300% 200%;
+  background-repeat: no-repeat;
+  background-position: var(--cat-x, 0%) var(--cat-y, 0%);
+}
+
+.rsvp-cat-choice .rsvp-cat-chip { width: min(100%, 88px); }
+
+.rsvp-cat-choice:has(input:checked),
+.rsvp-cat-choice:has(input:focus-visible) {
+  border-color: #961252;
+  outline: 1px solid #961252;
+  outline-offset: 1px;
+}
+
+.rsvp-pool-water .rsvp-cat-chip {
+  width: 58px;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px #244c5845;
+}
+
+.rsvp-cat-rosa { --cat-color: #ffc0da; }
+.rsvp-cat-lila { --cat-color: #e5d3ff; --cat-x: 50%; }
+.rsvp-cat-miel { --cat-color: #ffe5a8; --cat-x: 100%; }
+.rsvp-cat-menta { --cat-color: #cbf7cc; --cat-y: 100%; }
+.rsvp-cat-celeste { --cat-color: #c9ecff; --cat-x: 50%; --cat-y: 100%; }
+.rsvp-cat-blanco { --cat-color: #fff5e9; --cat-x: 100%; --cat-y: 100%; }
+
+.rsvp-pool-note, .rsvp-pool-feedback { margin: 0; font-size: .86rem; }
+.rsvp-pool-feedback { font-weight: 750; }
+.rsvp-pool-feedback:empty { display: none; }

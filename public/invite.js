@@ -430,6 +430,7 @@ if (phone.length >= 8 && phone.length <= 15 && phone[0] !== '0') {
 
 rsvpYes.addEventListener('click', () => {
   celebrateAction(rsvpYes);
+  if (rsvpYes.getAttribute('aria-controls') === 'pool-rsvp-form') return;
   if (rsvpWhatsApp.hasAttribute('href')) {
     rsvpWhatsApp.hidden = false;
     rsvpStatus.textContent = '¡Qué alegría! Confirmá tu asistencia por WhatsApp.';
