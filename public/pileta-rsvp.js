@@ -17,7 +17,12 @@ section.innerHTML = `
   <h3 id="rsvp-pool-title">La pileta de los confirmados</h3>
   <p class="rsvp-pool-count" role="status">Cargando confirmaciones…</p>
   <div class="rsvp-pool-water">
-    <p class="rsvp-pool-empty" hidden>La pileta todavía está vacía. ¡Sumate!</p>
+    <figure class="rsvp-pool-host">
+      <img src="./recortes/martina-pileta.webp" width="480" height="480"
+           alt="Gatita con anteojos de sol de corazón y flotador rosa" decoding="async" loading="lazy">
+      <figcaption>Martina <span aria-hidden="true">✦</span></figcaption>
+    </figure>
+    <p class="rsvp-pool-empty" hidden>¡Martina ya está en la pileta! Sumate con tu gatito.</p>
     <ul aria-label="Personas que confirmaron"></ul>
   </div>
 `;
